@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Sinchana H.B., an aspiring software developer studying Artificial Intelligence and Data Science.">
+  <title>Sinchana H.B. | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --panel-light: #18233e;
+      --text: #eef3ff;
+      --muted: #aab6d1;
+      --accent: #7c9cff;
+      --accent-2: #62e0c1;
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(124,156,255,.18), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(98,224,193,.10), transparent 25rem),
+        var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,16,32,.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: .3px; font-size: 1.1rem; }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent-2); }
+    section { padding: 86px 0; scroll-margin-top: 72px; }
+    .hero { min-height: 78vh; display: grid; align-items: center; padding-top: 70px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 45px; align-items: center; }
+    .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.2rem); line-height: 1.06; margin: 14px 0 18px; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 19px; border-radius: 999px; font-weight: 700;
+      border: 1px solid var(--line); transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #081020; background: linear-gradient(120deg, var(--accent), var(--accent-2)); border: 0; }
+    .profile-card {
+      background: linear-gradient(145deg, rgba(124,156,255,.18), rgba(98,224,193,.08));
+      border: 1px solid var(--line); border-radius: 28px; padding: 28px;
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .avatar {
+      width: 155px; height: 155px; margin: 5px auto 18px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 3.4rem; font-weight: 800;
+      color: #091323; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 7px solid rgba(255,255,255,.12);
+    }
+    .profile-card p { color: var(--muted); margin: 5px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 2.7rem); margin: 5px 0; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .about-card, .education-card, .project-card, .contact-card {
+      background: rgba(18,26,48,.88); border: 1px solid var(--line);
+      border-radius: 20px; padding: 25px; box-shadow: var(--shadow);
+    }
+    .about-card p { color: var(--muted); margin: 0; }
+    .education-card { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .education-card p { color: var(--muted); margin: 4px 0 0; }
+    .tag {
+      display: inline-block; padding: 6px 11px; border-radius: 999px;
+      color: var(--accent-2); background: rgba(98,224,193,.10);
+      border: 1px solid rgba(98,224,193,.2); font-size: .82rem; font-weight: 700;
+      white-space: nowrap;
+    }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      padding: 12px 17px; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; color: var(--text); font-weight: 650;
+    }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card { position: relative; overflow: hidden; }
+    .project-number { color: var(--accent-2); font-size: .8rem; font-weight: 800; letter-spacing: 1px; }
+    .project-card h3 { font-size: 1.35rem; margin: 8px 0; }
+    .project-card p { color: var(--muted); margin: 0 0 18px; }
+    .project-type { color: var(--accent); font-size: .9rem; font-weight: 700; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .contact-card p { color: var(--muted); margin: 5px 0 0; }
+    .contact-card a { color: var(--accent-2); overflow-wrap: anywhere; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .nav-links { gap: 12px 16px; }
+      .hero-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      section { padding: 65px 0; }
+      .education-card { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">Sinchana<span>.</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Welcome to my portfolio</div>
+          <h1>Hi, I'm <span>Sinchana H.B.</span></h1>
+          <p class="lead">An Artificial Intelligence and Data Science student and aspiring software developer, passionate about learning technology and building useful solutions.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore my projects</a>
+            <a class="btn" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar" aria-label="Initials SH">SH</div>
+          <h2>Sinchana H.B.</h2>
+          <p>Aspiring Software Developer</p>
+          <p>Artificial Intelligence &amp; Data Science</p>
+          <span class="tag">3rd Semester</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="section-heading">
+        <div class="eyebrow">A little about me</div>
+        <h2>About Me</h2>
+        <p>My interests, direction and learning journey.</p>
+      </div>
+      <div class="about-card">
+        <p>I am Sinchana H.B., currently pursuing my 3rd semester in Artificial Intelligence and Data Science. I am an aspiring software developer who enjoys exploring programming, learning new tools and improving problem-solving skills. My goal is to grow as a developer and contribute to projects that make everyday tasks easier and more useful.</p>
+      </div>
+    </section>
+
+    <section class="container" id="education">
+      <div class="section-heading">
+        <div class="eyebrow">My academic background</div>
+        <h2>Education</h2>
+        <p>Currently building a foundation in computing and technology.</p>
+      </div>
+      <div class="education-card">
+        <div>
+          <h3>Bachelor of Engineering</h3>
+          <p>Artificial Intelligence and Data Science</p>
+          <p>Currently studying — 3rd Semester</p>
+        </div>
+        <span class="tag">Undergraduate</span>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+      <div class="section-heading">
+        <div class="eyebrow">What I work with</div>
+        <h2>Technical Skills</h2>
+        <p>Programming languages and tools I am learning and practising.</p>
+      </div>
+      <div class="skills-grid">
+        <span class="skill">C</span>
+        <span class="skill">Python</span>
+        <span class="skill">Java</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub</span>
+      </div>
+    </section>
+
+    <section class="container" id="projects">
+      <div class="section-heading">
+        <div class="eyebrow">Things I have worked on</div>
+        <h2>Projects</h2>
+        <p>A selection of my academic and learning projects.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-number">PROJECT 01</div>
+          <h3>Pharma Track</h3>
+          <p>A project concept focused on helping manage medical-store inventory and monitor product expiry information.</p>
+          <div class="project-type">Inventory Management</div>
+        </article>
+        <article class="project-card">
+          <div class="project-number">PROJECT 02</div>
+          <h3>Civic Fix Box</h3>
+          <p>A civic issue-reporting project concept designed to help people share local problems and support community awareness.</p>
+          <div class="project-type">Civic Technology</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="section-heading">
+        <div class="eyebrow">Let's connect</div>
+        <h2>Contact Information</h2>
+        <p>Interested in connecting or discussing a project? You can add your contact details below.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <strong>Email</strong>
+          <p><a href="mailto:your-email@example.com">Add your email address</a></p>
+        </div>
+        <div class="contact-card">
+          <strong>LinkedIn</strong>
+          <p><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Add your LinkedIn profile URL</a></p>
+        </div>
+        <div class="contact-card">
+          <strong>GitHub</strong>
+          <p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">Add your GitHub profile URL</a></p>
+        </div>
+        <div class="contact-card">
+          <strong>Location</strong>
+          <p>Bengaluru, Karnataka, India</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Sinchana H.B. · Personal Portfolio</div>
+  </footer>
+</body>
+</html>
